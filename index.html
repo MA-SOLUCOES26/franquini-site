@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Franquini Eletrônicos</title>
+<meta name="claude:search" content="Catálogo online de uma loja de eletrônicos que vende no atacado e no varejo. O visitante busca produtos, filtra por categoria e pede o preço pelo WhatsApp, escolhendo atacado ou varejo e a quantidade. Visual de vitrine de loja com faixa azul, cartões de produto ilustrados e botão verde de WhatsApp, como um catálogo do tipo Kyte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loja de eletrônicos premium, elegante e confiável, como a logo da Franquini
+   IDEA: a vitrine noturna iluminada — o anel de luz roxo e dourado da logo emoldura os produtos
+   PICTURE: anel de luz roxo→dourado com caixa de som, fone e carregador no centro
+   COLOUR and TYPE: preto #0a0a0d dominante, roxo #9b3dff e dourado #f0a63c do anel, prata no texto, verde só no WhatsApp; Marcellus + Inter
+   LAYOUT: topo com busca, faixa-vitrine, categorias roláveis, grade de produtos, rodapé com contato */
+:root{color-scheme:dark;
+--bg:#0a0a0d;--panel:#15151b;--ink:#efedf2;
+--mute:#a29fae;--line:#2a2833;
+--cob:#9b3dff;--cob2:#6a1fd1;--yel:#f0a63c;--rose:#e2ad95;--wa:#1faa59;--wa2:#178a48}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;margin:0;line-height:1.1;text-wrap:balance}
+a{color:inherit}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(#141418 60%,transparent 62%),conic-gradient(from 200deg,var(--cob),#d58cff,var(--yel),#ffd9a0,var(--cob));color:#e9e9ef;font:400 20px Marcellus,serif;box-shadow:0 0 14px rgba(155,61,255,.35)}
+.logo span{font:400 20px/1.05 Marcellus,serif;letter-spacing:.08em;background:linear-gradient(#fff,#b9b9c4);-webkit-background-clip:text;background-clip:text;color:transparent}.logo small{display:block;font:500 10px Inter,sans-serif;letter-spacing:.32em;color:var(--rose);-webkit-text-fill-color:var(--rose);margin-top:3px}
+.search{flex:1;position:relative;max-width:560px;margin-left:auto}
+.search input{width:100%;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px 0 44px;font-size:16px}
+.search svg{position:absolute;left:15px;top:13px;width:20px;height:20px;color:var(--mute)}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--wa);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-wa:hover{background:var(--wa2)}.btn-wa svg{width:20px;height:20px;flex:none}
+.top .btn-wa{flex:none}
+
+/* vitrine */
+.hero{background:radial-gradient(ellipse at 15% 20%,rgba(155,61,255,.28),transparent 55%),radial-gradient(ellipse at 90% 85%,rgba(240,166,60,.22),transparent 55%),#060608;color:#fff;border-bottom:1px solid var(--line)}
+.hero h1{background:linear-gradient(#fff 30%,#b9b9c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-top:36px;padding-bottom:36px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:400}
+.hero p{font-size:17px;max-width:46ch;opacity:.92;margin:14px 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tag{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;font-weight:500}
+.tag.y{background:var(--yel);color:#1a1206}
+.art{width:100%;height:auto;max-height:340px}
+
+/* categorias */
+.cats{position:sticky;top:72px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:500;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* produtos */
+main{padding:28px 0 56px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{font-size:28px}.head small{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(155,61,255,.22);border-color:#4a3a66}
+.pic{position:relative;aspect-ratio:1;display:grid;place-items:center;border:0;padding:0;cursor:pointer;width:100%;background:radial-gradient(circle at 50% 38%,#ffffff 0%,#e4e3ea 55%,#c9c7d3 100%)!important}
+.pic svg{width:62%;height:62%}
+.badge{position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:999px;background:var(--yel);color:#1a1206;font-size:12px;font-weight:600}
+.info{display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;flex:1}
+.info h3{font:600 16px/1.3 Inter,sans-serif}
+.info .brand{color:var(--mute);font-size:13px}
+.info .price{margin:6px 0 10px;font-weight:600;color:var(--yel)}
+.info .btn-wa{margin-top:auto;width:100%;font-size:15px}
+.empty{padding:48px 16px;text-align:center;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:16px}
+.note{margin-top:18px;font-size:13px;color:var(--mute)}
+
+/* como funciona */
+.how{background:var(--panel);border-top:1px solid var(--line);padding:clamp(28px,4vw,56px) 0}
+.how h2{font-size:28px;margin-bottom:20px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{padding:18px;border-radius:14px;background:var(--bg)}
+.step b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--cob);color:#fff;font-family:Marcellus,serif;margin-bottom:10px}
+.step h3{font-size:18px;margin-bottom:6px}.step p{margin:0;color:var(--mute);font-size:15px}
+
+footer{background:#050506;color:#b8b5c2;border-top:1px solid var(--line);padding:32px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer strong{color:#fff;font-family:Marcellus,serif}
+footer p{margin:4px 0}
+
+/* janela do produto */
+dialog{border:0;padding:0;border-radius:20px;width:min(760px,calc(100% - 24px));background:var(--panel);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,10,20,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dlg .pic{cursor:default;aspect-ratio:auto;min-height:300px}
+.dlg .body{padding:24px;display:flex;flex-direction:column;gap:12px}
+.dlg h3{font-size:22px}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:14px;background:var(--bg)}
+.seg button{min-height:44px;border:0;border-radius:10px;background:none;color:var(--ink);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.seg button[data-t=Atacado][aria-pressed=true]{background:var(--yel);color:#1a1206}
+.lbl{font-size:14px;font-weight:600;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.qty input{width:80px;height:44px;text-align:center;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.hint{font-size:13px;color:var(--mute);margin:0}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;padding:0;box-shadow:0 8px 24px rgba(31,170,89,.45)}
+.fab svg{width:30px;height:30px}
+
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-height:240px}.steps{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .top{flex-wrap:wrap;height:auto;padding:10px 0;gap:10px}.top .btn-wa{display:none}
+ .search{order:3;flex-basis:100%;max-width:none}
+ .cats{top:0;position:relative}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .info{padding:10px 10px 12px}.info h3{font-size:14px}.info .btn-wa{font-size:13px;padding:0 8px}
+ .dlg{grid-template-columns:1fr}.dlg .pic{min-height:200px}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="speaker" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="34" ry="5" fill="#000" opacity=".12"/><rect x="30" y="14" width="60" height="92" rx="14" fill="#1b2134"/><rect x="34" y="18" width="52" height="84" rx="11" fill="#2a3150"/><circle cx="60" cy="72" r="20" fill="#11162a"/><circle cx="60" cy="72" r="12" fill="#3a4470"/><circle cx="60" cy="72" r="4" fill="#f0a63c"/><circle cx="60" cy="36" r="9" fill="#11162a"/><circle cx="60" cy="36" r="4" fill="#3a4470"/><rect x="36" y="19" width="4" height="40" rx="2" fill="#fff" opacity=".18"/></symbol>
+  <symbol id="phones" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="36" ry="5" fill="#000" opacity=".12"/><path d="M24 70V58a36 36 0 0 1 72 0v12" fill="none" stroke="#1b2134" stroke-width="9" stroke-linecap="round"/><rect x="14" y="62" width="24" height="38" rx="10" fill="#1b2134"/><rect x="82" y="62" width="24" height="38" rx="10" fill="#1b2134"/><rect x="20" y="68" width="12" height="26" rx="6" fill="#f0a63c"/><rect x="88" y="68" width="12" height="26" rx="6" fill="#f0a63c"/></symbol>
+  <symbol id="charger" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="28" ry="5" fill="#000" opacity=".12"/><rect x="46" y="10" width="7" height="22" rx="2" fill="#9aa2b8"/><rect x="67" y="10" width="7" height="22" rx="2" fill="#9aa2b8"/><rect x="32" y="28" width="56" height="76" rx="12" fill="#f4f5f9" stroke="#1b2134" stroke-width="3"/><rect x="48" y="78" width="24" height="8" rx="4" fill="#1b2134"/><path d="M62 42 52 60h9l-3 13 11-19h-9l2-12Z" fill="#f0a63c" stroke="#1b2134" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="cable" viewBox="0 0 120 120"><path d="M30 26c0 30 60 18 60 48s-30 30-30 30" fill="none" stroke="#1b2134" stroke-width="6" stroke-linecap="round"/><rect x="20" y="8" width="20" height="26" rx="5" fill="#2a3150"/><rect x="25" y="2" width="10" height="9" rx="2" fill="#9aa2b8"/><rect x="50" y="96" width="20" height="18" rx="5" fill="#2a3150" transform="rotate(90 60 105)"/><rect x="24" y="12" width="3" height="18" rx="1.5" fill="#f0a63c"/></symbol>
+  <symbol id="power" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".12"/><rect x="30" y="12" width="60" height="94" rx="14" fill="#1b2134"/><rect x="34" y="16" width="52" height="86" rx="11" fill="#2a3150"/><g fill="#f0a63c"><circle cx="48" cy="86" r="3.5"/><circle cx="56" cy="86" r="3.5"/><circle cx="64" cy="86" r="3.5"/></g><circle cx="72" cy="86" r="3.5" fill="#3a4470"/><path d="M62 34 50 56h10l-4 16 14-24H60l2-14Z" fill="#f0a63c"/></symbol>
+  <symbol id="watch" viewBox="0 0 120 120"><rect x="42" y="4" width="36" height="112" rx="12" fill="#2a3150"/><rect x="30" y="30" width="60" height="62" rx="16" fill="#1b2134"/><rect x="36" y="36" width="48" height="50" rx="11" fill="#0b0f1c"/><path d="M46 66h8l4-10 6 18 4-8h8" fill="none" stroke="#f0a63c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="90" y="52" width="5" height="16" rx="2" fill="#9aa2b8"/></symbol>
+  <symbol id="pad" viewBox="0 0 120 120"><ellipse cx="60" cy="102" rx="40" ry="5" fill="#000" opacity=".12"/><path d="M34 36h52c14 0 22 12 24 30 2 20-4 30-14 30-8 0-12-10-18-16H42c-6 6-10 16-18 16-10 0-16-10-14-30 2-18 10-30 24-30Z" fill="#1b2134"/><path d="M32 56h16M40 48v16" stroke="#9aa2b8" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="50" r="5" fill="#f0a63c"/><circle cx="92" cy="60" r="5" fill="#f0a63c"/><circle cx="72" cy="60" r="5" fill="#3a4470"/><circle cx="82" cy="70" r="5" fill="#3a4470"/></symbol>
+  <symbol id="tripod" viewBox="0 0 120 120"><path d="M60 62 34 112M60 62l26 50M60 62v50" stroke="#1b2134" stroke-width="5" stroke-linecap="round"/><rect x="56" y="34" width="8" height="30" fill="#2a3150"/><rect x="38" y="6" width="44" height="32" rx="6" fill="#1b2134"/><rect x="42" y="10" width="36" height="24" rx="3" fill="#3a4470"/><circle cx="60" cy="22" r="6" fill="#f0a63c"/></symbol>
+  <symbol id="humid" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".12"/><path d="M60 8c-4 8-8 10-8 16a8 8 0 0 0 16 0c0-6-4-8-8-16Z" fill="#9fc3ff"/><path d="M40 40h40l6 60a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8l6-60Z" fill="#f4f5f9" stroke="#1b2134" stroke-width="3"/><ellipse cx="60" cy="40" rx="20" ry="5" fill="#1b2134"/><rect x="48" y="80" width="24" height="6" rx="3" fill="#f0a63c"/></symbol>
+  <symbol id="tools" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="40" ry="5" fill="#000" opacity=".12"/><path d="M26 40h46a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10H26Z" fill="#f0a63c" stroke="#1b2134" stroke-width="3"/><rect x="82" y="48" width="22" height="12" rx="3" fill="#9aa2b8"/><path d="M40 68h18l-4 38H44Z" fill="#1b2134"/><rect x="16" y="44" width="12" height="20" rx="4" fill="#1b2134"/></symbol>
+ </defs>
+</svg>
+
+<header>
+ <div class="wrap top">
+  <a class="logo" href="#" aria-label="Franquini Eletrônicos, início"><b>F</b><span>Franquini<small>Eletrônicos</small></span></a>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="O que você procura?" aria-label="Buscar produtos" autocomplete="off"></label>
+  <a class="btn-wa wa-geral" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Fale conosco</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Eletrônicos no atacado e no varejo</h1>
+   <p>Caixas de som, fones, carregadores, cabos e acessórios. Escolha os produtos e peça o preço direto no nosso WhatsApp. Respondemos rapidinho.</p>
+   <div class="tags"><span class="tag y">Preço especial no atacado</span><span class="tag">Varejo a partir de 1 unidade</span><span class="tag">Atendimento pelo WhatsApp</span></div>
+   <a class="btn-wa wa-geral" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+  </div>
+  <svg class="art" viewBox="0 0 520 340" role="img" aria-label="Caixa de som, fone de ouvido e carregador em destaque">
+   <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9b3dff"/><stop offset=".5" stop-color="#e7a7ff"/><stop offset=".75" stop-color="#f0a63c"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+    <radialGradient id="floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0a63c" stop-opacity=".85"/><stop offset="1" stop-color="#f0a63c" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+   </defs>
+   <circle cx="260" cy="165" r="150" fill="#0d0d11"/>
+   <circle cx="260" cy="165" r="150" fill="none" stroke="url(#ring)" stroke-width="10" filter="url(#glow)" opacity=".9"/>
+   <circle cx="260" cy="165" r="150" fill="none" stroke="url(#ring)" stroke-width="3"/>
+   <ellipse cx="260" cy="292" rx="160" ry="7" fill="url(#floor)"/>
+   <g style="filter:invert(.92) hue-rotate(180deg)">
+   <use href="#phones" x="95" y="130" width="160" height="160"/>
+   <use href="#speaker" x="170" y="40" width="240" height="240"/>
+   <use href="#charger" x="330" y="170" width="120" height="120"/>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<nav class="cats" aria-label="Categorias"><div class="wrap scroll" id="cats"></div></nav>
+
+<main class="wrap">
+ <div class="head"><h2 id="tit">Todos os produtos</h2><small id="count"></small></div>
+ <div class="grid" id="grid"></div>
+ <p class="note">Produtos de exemplo, só para mostrar o modelo. As fotos e a lista reais entram depois.</p>
+</main>
+
+<section class="how">
+ <div class="wrap">
+  <h2>Como comprar</h2>
+  <div class="steps">
+   <div class="step"><b>1</b><h3>Escolha o produto</h3><p>Navegue pelas categorias ou use a busca.</p></div>
+   <div class="step"><b>2</b><h3>Atacado ou varejo</h3><p>Diga se quer o preço de atacado ou de varejo e quantas unidades.</p></div>
+   <div class="step"><b>3</b><h3>Fale com a gente</h3><p>O pedido abre no WhatsApp com tudo escrito. Passamos o preço e combinamos a entrega.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><strong>Franquini Eletrônicos</strong><p>Atacado e varejo de eletrônicos e acessórios.</p></div>
+  <div><strong>Contato</strong><p>WhatsApp: (11) 95433-0358</p><p>franquinieletronicos.com.br</p></div>
+ </div>
+</footer>
+
+<a class="btn-wa fab wa-geral" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<dialog id="dlg" aria-labelledby="dTit">
+ <div style="position:relative">
+  <button class="close" id="dClose" aria-label="Fechar">×</button>
+  <div class="dlg">
+   <div class="pic" id="dPic"></div>
+   <div class="body">
+    <div><h3 id="dTit"></h3><div class="brand" id="dBrand" style="color:var(--mute);font-size:14px;margin-top:6px"></div></div>
+    <p id="dDesc" style="margin:0"></p>
+    <span class="lbl">Tipo de compra</span>
+    <div class="seg" id="seg"><button data-t="Varejo" aria-pressed="true">Varejo</button><button data-t="Atacado" aria-pressed="false">Atacado</button></div>
+    <span class="lbl">Quantidade</span>
+    <div class="qty"><button id="qMinus" aria-label="Diminuir">−</button><input id="qN" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantidade"><button id="qPlus" aria-label="Aumentar">+</button></div>
+    <a class="btn-wa" id="dWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir preço no WhatsApp</a>
+    <p class="hint">Abre o WhatsApp da loja com a mensagem pronta.</p>
+   </div>
+  </div>
+ </div>
+</dialog>
+
+<script>
+{
+const WA = '5511954330358';
+const CATS = [
+ {id:'som',   n:'Caixas de som', ic:'speaker', bg:'#dfe6ff'},
+ {id:'fone',  n:'Fones',         ic:'phones',  bg:'#ffe9b3'},
+ {id:'carg',  n:'Carregadores',  ic:'charger', bg:'#e3f3e8'},
+ {id:'cabo',  n:'Cabos',         ic:'cable',   bg:'#ece6ff'},
+ {id:'pb',    n:'Power banks',   ic:'power',   bg:'#ffe1dc'},
+ {id:'rel',   n:'Smartwatch',    ic:'watch',   bg:'#dff1fb'},
+ {id:'game',  n:'Games',         ic:'pad',     bg:'#f0e4ff'},
+ {id:'acc',   n:'Acessórios',    ic:'tripod',  bg:'#fff0d6'},
+ {id:'casa',  n:'Casa',          ic:'humid',   bg:'#e1f5f2'},
+ {id:'ferr',  n:'Ferramentas',   ic:'tools',   bg:'#fde7c8'}
+];
+const P = [
+ ['som','Caixa de som Bluetooth 300W com bateria 27000mAh','Linha Premium','Som potente para festas, com entrada USB, cartão e rádio FM.',1],
+ ['som','Caixa de som portátil 8W à prova d’água','Linha Básica','Compacta, leve e com alça. Ideal para o dia a dia.',0],
+ ['som','Caixa de som com microfone para karaokê','Linha Premium','Acompanha microfone sem fio e luzes de LED.',0],
+ ['fone','Fone sem fio Bluetooth 5.4 com estojo','Linha Premium','Estojo de carregamento, toque inteligente e microfone.',1],
+ ['fone','Fone com fio P2 com microfone','Linha Básica','Som limpo e cabo reforçado.',0],
+ ['fone','Headphone Bluetooth dobrável','Linha Premium','Almofadas macias e até 20 horas de bateria.',0],
+ ['carg','Carregador turbo 25W USB-C + USB','Linha Premium','Carga rápida para Android e iPhone.',1],
+ ['carg','Kit carregador turbo 30W com cabo','Linha Básica','Fonte bivolt e cabo 6.1A.',0],
+ ['carg','Carregador veicular duplo 36W','Linha Básica','Duas saídas USB com carga rápida.',0],
+ ['cabo','Cabo USB-C para USB-C 1 metro 60W','Linha Premium','Revestido em nylon, carga e dados.',0],
+ ['cabo','Cabo Lightning para iPhone 2 metros','Linha Básica','Carga rápida e conector reforçado.',0],
+ ['cabo','Cabo 3 em 1 (USB-C, Lightning e micro USB)','Linha Básica','Um cabo para todos os aparelhos.',0],
+ ['pb','Power bank 10000mAh com display','Linha Premium','Mostra a carga em porcentagem e carrega dois aparelhos.',1],
+ ['pb','Power bank 20000mAh carga rápida','Linha Premium','Para viagem, carrega o celular várias vezes.',0],
+ ['rel','Smartwatch com monitor de batimentos','Linha Premium','Notificações, passos, sono e esportes.',0],
+ ['game','Controle sem fio para PC e celular','Linha Premium','Compatível com Android, PC e consoles.',0],
+ ['acc','Tripé selfie 1,8 m com controle Bluetooth','Linha Premium','Gira 360° e tem controle remoto.',0],
+ ['acc','Suporte veicular magnético','Linha Básica','Firme na saída de ar do carro.',0],
+ ['acc','Localizador Smart Tag','Linha Básica','Encontre chaves, malas e bolsas pelo celular.',0],
+ ['casa','Umidificador de ar com luz LED','Linha Básica','Silencioso, com luz ambiente colorida.',0],
+ ['ferr','Parafusadeira a bateria 12V','Linha Premium','Com maleta e jogo de pontas.',0],
+ ['ferr','Kit chaves de precisão 25 peças','Linha Básica','Para celular, notebook e eletrônicos.',0]
+].map((r,i)=>({id:i,cat:r[0],nome:r[1],marca:r[2],desc:r[3],dest:!!r[4]}));
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cat = id => CATS.find(c=>c.id===id);
+const link = txt => 'https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+const pic = p => { const c=cat(p.cat); return `<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${c.ic}"/></svg>`; };
+
+for (const a of document.querySelectorAll('.wa-geral')) a.href = link('Olá! Vim pelo site da Franquini Eletrônicos e quero saber mais sobre os produtos.');
+
+let sel = 'all';
+const catList = [{id:'all',n:'Tudo'},{id:'dest',n:'Destaques'},...CATS];
+$('#cats').innerHTML = catList.map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c.id===sel}">${esc(c.n)}</button>`).join('');
+$('#cats').addEventListener('click', e=>{
+ const b = e.target.closest('.chip'); if(!b) return;
+ sel = b.dataset.c;
+ for (const x of document.querySelectorAll('.chip')) x.setAttribute('aria-pressed', x===b);
+ render();
+});
+
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function render(){
+ const q = norm($('#q').value.trim());
+ const list = P.filter(p => (sel==='all' || (sel==='dest'?p.dest:p.cat===sel)) && (!q || norm(p.nome+' '+p.marca+' '+cat(p.cat).n).includes(q)));
+ $('#tit').textContent = q ? `Resultados para “${$('#q').value.trim()}”` : catList.find(c=>c.id===sel).n === 'Tudo' ? 'Todos os produtos' : catList.find(c=>c.id===sel).n;
+ $('#count').textContent = list.length===1 ? '1 produto' : list.length+' produtos';
+ $('#grid').innerHTML = list.length ? list.map(p=>`
+  <article class="card">
+   <button class="pic" data-id="${p.id}" style="background:${cat(p.cat).bg}" aria-label="Ver ${esc(p.nome)}">${pic(p)}${p.dest?'<span class="badge">Destaque</span>':''}</button>
+   <div class="info">
+    <h3>${esc(p.nome)}</h3>
+    <span class="brand">${esc(p.marca)}</span>
+    <span class="price">Preço sob consulta</span>
+    <a class="btn-wa" target="_blank" rel="noopener" href="${link('Olá! Quero saber o preço de: '+p.nome+'. É para varejo ou atacado?')}"><svg><use href="#i-wa"/></svg>Consultar preço</a>
+   </div>
+  </article>`).join('') : `<div class="empty" style="grid-column:1/-1">Nada encontrado. Tente outra palavra ou <a href="${link('Olá! Procuro um produto que não achei no site: '+$('#q').value.trim())}" target="_blank" rel="noopener">pergunte no WhatsApp</a>.</div>`;
+}
+$('#q').addEventListener('input', render);
+render();
+
+const dlg = $('#dlg');
+let cur = null, tipo = 'Varejo';
+function upd(){
+ const n = Math.max(1, parseInt($('#qN').value,10)||1);
+ $('#dWa').href = link(`Olá! Quero saber o preço de:\n• ${cur.nome}\n• Tipo: ${tipo}\n• Quantidade: ${n}`);
+}
+$('#grid').addEventListener('click', e=>{
+ const b = e.target.closest('.pic'); if(!b) return;
+ cur = P[+b.dataset.id];
+ $('#dPic').style.background = cat(cur.cat).bg;
+ $('#dPic').innerHTML = pic(cur);
+ $('#dTit').textContent = cur.nome;
+ $('#dBrand').textContent = cur.marca+' · '+cat(cur.cat).n;
+ $('#dDesc').textContent = cur.desc;
+ $('#qN').value = 1; tipo='Varejo';
+ for (const x of document.querySelectorAll('#seg button')) x.setAttribute('aria-pressed', x.dataset.t===tipo);
+ upd();
+ if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+});
+$('#seg').addEventListener('click', e=>{
+ const b = e.target.closest('button'); if(!b) return;
+ tipo = b.dataset.t;
+ for (const x of document.querySelectorAll('#seg button')) x.setAttribute('aria-pressed', x===b);
+ upd();
+});
+$('#qMinus').addEventListener('click', ()=>{ $('#qN').value = Math.max(1,(+$('#qN').value||1)-1); upd(); });
+$('#qPlus').addEventListener('click', ()=>{ $('#qN').value = (+$('#qN').value||0)+1; upd(); });
+$('#qN').addEventListener('input', upd);
+$('#dClose').addEventListener('click', ()=>dlg.close());
+dlg.addEventListener('click', e=>{ if(e.target===dlg) dlg.close(); });
+}
+</script>
+</body>
+</html>
