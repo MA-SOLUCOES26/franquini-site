@@ -65,6 +65,14 @@ main{padding:28px 0 56px}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(155,61,255,.22);border-color:#4a3a66}
 .pic{position:relative;aspect-ratio:1;display:grid;place-items:center;border:0;padding:0;cursor:pointer;width:100%;background:radial-gradient(circle at 50% 38%,#ffffff 0%,#e4e3ea 55%,#c9c7d3 100%)!important}
 .pic svg{width:62%;height:62%}
+.pic img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:multiply}
+.dlg .pic img{padding:4%}
+.more{min-height:48px;padding:0 28px;border-radius:24px;border:1px solid #4a3a66;background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
+.more:hover{border-color:var(--cob)}
+.gal{display:flex;gap:6px;flex-wrap:wrap}.gal:empty{display:none}
+.gal button{width:52px;height:52px;padding:2px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.gal img{width:100%;height:100%;object-fit:contain}
+.info h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .badge{position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:999px;background:var(--yel);color:#1a1206;font-size:12px;font-weight:600}
 .info{display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;flex:1}
 .info h3{font:600 16px/1.3 Inter,sans-serif}
@@ -178,7 +186,7 @@ dialog::backdrop{background:rgba(8,10,20,.6)}
 <main class="wrap">
  <div class="head"><h2 id="tit">Todos os produtos</h2><small id="count"></small></div>
  <div class="grid" id="grid"></div>
- <p class="note">Produtos de exemplo, só para mostrar o modelo. As fotos e a lista reais entram depois.</p>
+ <div style="text-align:center;margin-top:24px"><button class="more" id="more" hidden></button></div>
 </main>
 
 <section class="how">
@@ -208,7 +216,8 @@ dialog::backdrop{background:rgba(8,10,20,.6)}
    <div class="pic" id="dPic"></div>
    <div class="body">
     <div><h3 id="dTit"></h3><div class="brand" id="dBrand" style="color:var(--mute);font-size:14px;margin-top:6px"></div></div>
-    <p id="dDesc" style="margin:0"></p>
+    <div class="gal" id="dGal"></div>
+    <p id="dDesc" style="margin:0;white-space:pre-line;font-size:15px;color:var(--mute)"></p>
     <span class="lbl">Tipo de compra</span>
     <div class="seg" id="seg"><button data-t="Varejo" aria-pressed="true">Varejo</button><button data-t="Atacado" aria-pressed="false">Atacado</button></div>
     <span class="lbl">Quantidade</span>
@@ -223,100 +232,96 @@ dialog::backdrop{background:rgba(8,10,20,.6)}
 <script>
 {
 const WA = '5511954330358';
-const CATS = [
- {id:'som',   n:'Caixas de som', ic:'speaker', bg:'#dfe6ff'},
- {id:'fone',  n:'Fones',         ic:'phones',  bg:'#ffe9b3'},
- {id:'carg',  n:'Carregadores',  ic:'charger', bg:'#e3f3e8'},
- {id:'cabo',  n:'Cabos',         ic:'cable',   bg:'#ece6ff'},
- {id:'pb',    n:'Power banks',   ic:'power',   bg:'#ffe1dc'},
- {id:'rel',   n:'Smartwatch',    ic:'watch',   bg:'#dff1fb'},
- {id:'game',  n:'Games',         ic:'pad',     bg:'#f0e4ff'},
- {id:'acc',   n:'Acessórios',    ic:'tripod',  bg:'#fff0d6'},
- {id:'casa',  n:'Casa',          ic:'humid',   bg:'#e1f5f2'},
- {id:'ferr',  n:'Ferramentas',   ic:'tools',   bg:'#fde7c8'}
-];
-const P = [
- ['som','Caixa de som Bluetooth 300W com bateria 27000mAh','Linha Premium','Som potente para festas, com entrada USB, cartão e rádio FM.',1],
- ['som','Caixa de som portátil 8W à prova d’água','Linha Básica','Compacta, leve e com alça. Ideal para o dia a dia.',0],
- ['som','Caixa de som com microfone para karaokê','Linha Premium','Acompanha microfone sem fio e luzes de LED.',0],
- ['fone','Fone sem fio Bluetooth 5.4 com estojo','Linha Premium','Estojo de carregamento, toque inteligente e microfone.',1],
- ['fone','Fone com fio P2 com microfone','Linha Básica','Som limpo e cabo reforçado.',0],
- ['fone','Headphone Bluetooth dobrável','Linha Premium','Almofadas macias e até 20 horas de bateria.',0],
- ['carg','Carregador turbo 25W USB-C + USB','Linha Premium','Carga rápida para Android e iPhone.',1],
- ['carg','Kit carregador turbo 30W com cabo','Linha Básica','Fonte bivolt e cabo 6.1A.',0],
- ['carg','Carregador veicular duplo 36W','Linha Básica','Duas saídas USB com carga rápida.',0],
- ['cabo','Cabo USB-C para USB-C 1 metro 60W','Linha Premium','Revestido em nylon, carga e dados.',0],
- ['cabo','Cabo Lightning para iPhone 2 metros','Linha Básica','Carga rápida e conector reforçado.',0],
- ['cabo','Cabo 3 em 1 (USB-C, Lightning e micro USB)','Linha Básica','Um cabo para todos os aparelhos.',0],
- ['pb','Power bank 10000mAh com display','Linha Premium','Mostra a carga em porcentagem e carrega dois aparelhos.',1],
- ['pb','Power bank 20000mAh carga rápida','Linha Premium','Para viagem, carrega o celular várias vezes.',0],
- ['rel','Smartwatch com monitor de batimentos','Linha Premium','Notificações, passos, sono e esportes.',0],
- ['game','Controle sem fio para PC e celular','Linha Premium','Compatível com Android, PC e consoles.',0],
- ['acc','Tripé selfie 1,8 m com controle Bluetooth','Linha Premium','Gira 360° e tem controle remoto.',0],
- ['acc','Suporte veicular magnético','Linha Básica','Firme na saída de ar do carro.',0],
- ['acc','Localizador Smart Tag','Linha Básica','Encontre chaves, malas e bolsas pelo celular.',0],
- ['casa','Umidificador de ar com luz LED','Linha Básica','Silencioso, com luz ambiente colorida.',0],
- ['ferr','Parafusadeira a bateria 12V','Linha Premium','Com maleta e jogo de pontas.',0],
- ['ferr','Kit chaves de precisão 25 peças','Linha Básica','Para celular, notebook e eletrônicos.',0]
-].map((r,i)=>({id:i,cat:r[0],nome:r[1],marca:r[2],desc:r[3],dest:!!r[4]}));
-
+const PAGE = 48;
+const ICONS = ['speaker','phones','charger','cable','power','watch','pad','tripod','humid','tools'];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const cat = id => CATS.find(c=>c.id===id);
 const link = txt => 'https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
-const pic = p => { const c=cat(p.cat); return `<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${c.ic}"/></svg>`; };
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const nice = s => s.toLowerCase().replace(/(^|[\s/(&-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
 
 for (const a of document.querySelectorAll('.wa-geral')) a.href = link('Olá! Vim pelo site da Franquini Eletrônicos e quero saber mais sobre os produtos.');
 
-let sel = 'all';
-const catList = [{id:'all',n:'Tudo'},{id:'dest',n:'Destaques'},...CATS];
-$('#cats').innerHTML = catList.map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c.id===sel}">${esc(c.n)}</button>`).join('');
+let CATS = [], P = [], sel = 'all', shown = PAGE, list = [];
+const pic = (p, big) => p.img
+ ? `<img src="img/${esc(p.img)}" alt="" loading="lazy" decoding="async">`
+ : `<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${ICONS[p.cat % ICONS.length]}"/></svg>`;
+
+function chips(){
+ const counts = CATS.map((_,i)=>P.filter(p=>p.cat===i).length);
+ const items = [{id:'all',n:'Tudo'},{id:'dest',n:'Destaques'},...CATS.map((n,i)=>({id:String(i),n:nice(n)})).filter((c,i)=>counts[i])];
+ $('#cats').innerHTML = items.map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c.id===sel}">${esc(c.n)}</button>`).join('');
+ return items;
+}
+let catItems = [];
+
+function filter(){
+ const q = norm($('#q').value.trim());
+ const words = q.split(/\s+/).filter(Boolean);
+ list = P.filter(p => (sel==='all' || (sel==='dest' ? p.pin : p.cat===+sel)) && words.every(w=>p.s.includes(w)));
+ shown = PAGE;
+ const label = catItems.find(c=>c.id===sel)?.n || 'Tudo';
+ $('#tit').textContent = q ? `Resultados para “${$('#q').value.trim()}”` : (label==='Tudo' ? 'Todos os produtos' : label);
+ $('#count').textContent = list.length===1 ? '1 produto' : list.length.toLocaleString('pt-BR')+' produtos';
+ draw();
+}
+function card(p){
+ return `<article class="card">
+  <button class="pic" data-id="${p.id}" aria-label="Ver ${esc(p.name)}">${pic(p)}${p.pin?'<span class="badge">Destaque</span>':''}</button>
+  <div class="info">
+   <h3>${esc(p.name)}</h3>
+   <span class="brand">${esc(nice(CATS[p.cat]))}</span>
+   <span class="price">Preço sob consulta</span>
+   <a class="btn-wa" target="_blank" rel="noopener" href="${link('Olá! Quero saber o preço de: '+p.name+'. É para varejo ou atacado?')}"><svg><use href="#i-wa"/></svg>Consultar preço</a>
+  </div>
+ </article>`;
+}
+function draw(){
+ if (!list.length) {
+  $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1">Nada encontrado. Tente outra palavra ou <a href="${link('Olá! Procuro um produto que não achei no site: '+$('#q').value.trim())}" target="_blank" rel="noopener">pergunte no WhatsApp</a>.</div>`;
+  $('#more').hidden = true; return;
+ }
+ $('#grid').innerHTML = list.slice(0, shown).map(card).join('');
+ $('#more').hidden = shown >= list.length;
+ $('#more').textContent = `Ver mais produtos (${(list.length-shown).toLocaleString('pt-BR')} restantes)`;
+}
+
 $('#cats').addEventListener('click', e=>{
  const b = e.target.closest('.chip'); if(!b) return;
  sel = b.dataset.c;
  for (const x of document.querySelectorAll('.chip')) x.setAttribute('aria-pressed', x===b);
- render();
+ filter();
+ document.querySelector('main').scrollIntoView({behavior:'smooth'});
 });
-
-const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function render(){
- const q = norm($('#q').value.trim());
- const list = P.filter(p => (sel==='all' || (sel==='dest'?p.dest:p.cat===sel)) && (!q || norm(p.nome+' '+p.marca+' '+cat(p.cat).n).includes(q)));
- $('#tit').textContent = q ? `Resultados para “${$('#q').value.trim()}”` : catList.find(c=>c.id===sel).n === 'Tudo' ? 'Todos os produtos' : catList.find(c=>c.id===sel).n;
- $('#count').textContent = list.length===1 ? '1 produto' : list.length+' produtos';
- $('#grid').innerHTML = list.length ? list.map(p=>`
-  <article class="card">
-   <button class="pic" data-id="${p.id}" style="background:${cat(p.cat).bg}" aria-label="Ver ${esc(p.nome)}">${pic(p)}${p.dest?'<span class="badge">Destaque</span>':''}</button>
-   <div class="info">
-    <h3>${esc(p.nome)}</h3>
-    <span class="brand">${esc(p.marca)}</span>
-    <span class="price">Preço sob consulta</span>
-    <a class="btn-wa" target="_blank" rel="noopener" href="${link('Olá! Quero saber o preço de: '+p.nome+'. É para varejo ou atacado?')}"><svg><use href="#i-wa"/></svg>Consultar preço</a>
-   </div>
-  </article>`).join('') : `<div class="empty" style="grid-column:1/-1">Nada encontrado. Tente outra palavra ou <a href="${link('Olá! Procuro um produto que não achei no site: '+$('#q').value.trim())}" target="_blank" rel="noopener">pergunte no WhatsApp</a>.</div>`;
-}
-$('#q').addEventListener('input', render);
-render();
+let qt; $('#q').addEventListener('input', ()=>{ clearTimeout(qt); qt = setTimeout(filter, 200); });
+$('#more').addEventListener('click', ()=>{ shown += PAGE; draw(); });
 
 const dlg = $('#dlg');
 let cur = null, tipo = 'Varejo';
 function upd(){
  const n = Math.max(1, parseInt($('#qN').value,10)||1);
- $('#dWa').href = link(`Olá! Quero saber o preço de:\n• ${cur.nome}\n• Tipo: ${tipo}\n• Quantidade: ${n}`);
+ $('#dWa').href = link(`Olá! Quero saber o preço de:\n• ${cur.name}\n• Tipo: ${tipo}\n• Quantidade: ${n}`);
+}
+function show(src){
+ $('#dPic').innerHTML = src ? `<img src="${esc(src)}" alt="">` : pic(cur);
+ const im = $('#dPic img');
+ if (im && cur.img) im.onerror = () => { im.onerror = null; im.src = 'img/'+cur.img; };
 }
 $('#grid').addEventListener('click', e=>{
  const b = e.target.closest('.pic'); if(!b) return;
  cur = P[+b.dataset.id];
- $('#dPic').style.background = cat(cur.cat).bg;
- $('#dPic').innerHTML = pic(cur);
- $('#dTit').textContent = cur.nome;
- $('#dBrand').textContent = cur.marca+' · '+cat(cur.cat).n;
+ show(cur.full[0] || (cur.img ? 'img/'+cur.img : ''));
+ $('#dGal').innerHTML = cur.full.length > 1 ? cur.full.map((u,i)=>`<button data-u="${esc(u)}" aria-label="Foto ${i+1}"><img src="${esc(i===0&&cur.img?'img/'+cur.img:u)}" alt="" loading="lazy"></button>`).join('') : '';
+ $('#dTit').textContent = cur.name;
+ $('#dBrand').textContent = nice(CATS[cur.cat]);
  $('#dDesc').textContent = cur.desc;
+ $('#dDesc').hidden = !cur.desc;
  $('#qN').value = 1; tipo='Varejo';
  for (const x of document.querySelectorAll('#seg button')) x.setAttribute('aria-pressed', x.dataset.t===tipo);
  upd();
  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
 });
+$('#dGal').addEventListener('click', e=>{ const b = e.target.closest('button'); if(b) show(b.dataset.u); });
 $('#seg').addEventListener('click', e=>{
  const b = e.target.closest('button'); if(!b) return;
  tipo = b.dataset.t;
@@ -328,6 +333,16 @@ $('#qPlus').addEventListener('click', ()=>{ $('#qN').value = (+$('#qN').value||0
 $('#qN').addEventListener('input', upd);
 $('#dClose').addEventListener('click', ()=>dlg.close());
 dlg.addEventListener('click', e=>{ if(e.target===dlg) dlg.close(); });
+
+$('#grid').innerHTML = '<div class="empty" style="grid-column:1/-1">Carregando produtos…</div>';
+fetch('produtos.json').then(r=>r.json()).then(d=>{
+ CATS = d.cats;
+ P = d.p.map((r,i)=>({id:i, name:r[0], cat:r[1], img:r[2], pin:!!r[3], desc:r[4], full:r[5]||[], s:norm(r[0]+' '+d.cats[r[1]])}));
+ catItems = chips();
+ filter();
+}).catch(()=>{
+ $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1">Não foi possível carregar os produtos agora. <a href="${link('Olá! Quero ver os produtos da loja.')}" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</div>`;
+});
 }
 </script>
 </body>
