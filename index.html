@@ -54,7 +54,13 @@ header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1p
 .scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:500;font-size:15px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true]{background:linear-gradient(90deg,var(--cob),var(--yel));color:#fff;border-color:transparent}
+.chip:hover{border-color:#5a4a78}
+.catw{position:relative}
+.arr{position:absolute;top:0;bottom:0;z-index:2;width:56px;border:0;color:var(--ink);font-size:26px;cursor:pointer;display:flex;align-items:center}
+.arr.l{left:max(4vw,16px);justify-content:flex-start;padding-left:4px;background:linear-gradient(90deg,var(--bg) 55%,transparent)}
+.arr.r{right:max(4vw,16px);justify-content:flex-end;padding-right:4px;background:linear-gradient(270deg,var(--bg) 55%,transparent)}
+.arr[hidden]{display:none}
 
 /* produtos */
 main{padding:28px 0 56px}
@@ -181,7 +187,7 @@ dialog::backdrop{background:rgba(8,10,20,.6)}
  </div>
 </section>
 
-<nav class="cats" aria-label="Categorias"><div class="wrap scroll" id="cats"></div></nav>
+<nav class="cats" aria-label="Categorias"><div class="wrap catw"><button class="arr l" id="cL" aria-label="Categorias anteriores" hidden>‹</button><div class="scroll" id="cats"></div><button class="arr r" id="cR" aria-label="Mais categorias" hidden>›</button></div></nav>
 
 <main class="wrap">
  <div class="head"><h2 id="tit">Todos os produtos</h2><small id="count"></small></div>
@@ -290,10 +296,21 @@ $('#cats').addEventListener('click', e=>{
  const b = e.target.closest('.chip'); if(!b) return;
  sel = b.dataset.c;
  for (const x of document.querySelectorAll('.chip')) x.setAttribute('aria-pressed', x===b);
+ b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
  filter();
  document.querySelector('main').scrollIntoView({behavior:'smooth'});
 });
 let qt; $('#q').addEventListener('input', ()=>{ clearTimeout(qt); qt = setTimeout(filter, 200); });
+const bar = $('#cats');
+function arrows(){
+ $('#cL').hidden = bar.scrollLeft < 8;
+ $('#cR').hidden = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 8;
+}
+bar.addEventListener('scroll', arrows, {passive:true});
+addEventListener('resize', arrows);
+$('#cL').addEventListener('click', ()=>bar.scrollBy({left:-bar.clientWidth*0.8,behavior:'smooth'}));
+$('#cR').addEventListener('click', ()=>bar.scrollBy({left:bar.clientWidth*0.8,behavior:'smooth'}));
+bar.addEventListener('wheel', e=>{ if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && bar.scrollWidth > bar.clientWidth) { e.preventDefault(); bar.scrollLeft += e.deltaY; } }, {passive:false});
 $('#more').addEventListener('click', ()=>{ shown += PAGE; draw(); });
 
 const dlg = $('#dlg');
@@ -339,6 +356,7 @@ fetch('produtos.json').then(r=>r.json()).then(d=>{
  CATS = d.cats;
  P = d.p.map((r,i)=>({id:i, name:r[0], cat:r[1], img:r[2], pin:!!r[3], desc:r[4], full:r[5]||[], s:norm(r[0]+' '+d.cats[r[1]])}));
  catItems = chips();
+ arrows();
  filter();
 }).catch(()=>{
  $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1">Não foi possível carregar os produtos agora. <a href="${link('Olá! Quero ver os produtos da loja.')}" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</div>`;
